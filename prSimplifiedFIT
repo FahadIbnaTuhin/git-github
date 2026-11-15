@@ -1,0 +1,49 @@
+Account A -> Owner
+Account B -> Contributor 
+
+Account A creates one issue. Then you do: 
+
+1) Fork A's repo and then go to account B's repo and clone B's one in your computer SSH/HTTP way clone 
+git clone ..........
+
+2) Create a new branch and create/edit the existing code. 
+git checkout -b new_branch_name
+
+3) then add, commit, merge 
+git add .
+git commit -m "fixed code"
+git push origin new_branch_name 
+
+4) Then From Account B, go to the account B's repo -> pull request and send pull request to the original repo owner. 
+
+
+5) From account A, now under that issue section, will show your one. and A user if grants, your code will be merged to the original repo.
+
+6) Now from account B, check: 
+git remote -v 
+if this shows only "origin" then use: 
+git remote add upstream "original repo ssh/http"
+
+7) Now first go your local machine main: 
+git checkout main 
+
+7) from account b, now: 
+git fetch upstream 
+git fetch upstream fetches all branches and their latest commits from Account A's original repository, not just main.
+
+8) git merge upstream/main 
+now in your current local machine main will be same as the original repos main 
+
+9) But account B's remote main is not updated yet, so do: 
+git push origin main 
+this updates your main repos main 
+
+10) Now you create another new branch and solve another new issue/add new feature. 
+
+[Here, when suppose your PR is rejected, you will continue try to fix your that branch. And only when your repo is already merged, then you do merge your main and update your main in the remote and then create a new_branch and solve another issue, this will it will continue. ]
+
+[After one branch is pushed and merged by the Owner main repo, PR accpeted, then Best practice: Delete the feature branch after its PR is successfully merged. You don't need to keep it.]
+
+
+
+
